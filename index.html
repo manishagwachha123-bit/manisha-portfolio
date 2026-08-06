@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manisha Gwachha — Computing Systems Engineering</title>
+<meta name="description" content="Portfolio of Manisha Gwachha, Computing Systems Engineering student based in Bhaktapur, Nepal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1420;
+    --navy-soft:#101d2e;
+    --paper:#F7F7F3;
+    --paper-dim:#EEEEE7;
+    --ink:#10192B;
+    --slate:#5B6472;
+    --slate-soft:#8891A0;
+    --copper:#C17F45;
+    --copper-bright:#DC9A5E;
+    --teal:#2FA89C;
+    --line:rgba(16,25,43,0.12);
+    --line-dark:rgba(247,247,243,0.14);
+
+    --f-display:'Space Grotesk', sans-serif;
+    --f-body:'Inter', sans-serif;
+    --f-mono:'IBM Plex Mono', monospace;
+
+    --container: 1180px;
+    --pad: clamp(24px, 5vw, 72px);
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--f-body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; }
+  ::selection{ background:var(--copper); color:var(--paper); }
+
+  img{ max-width:100%; display:block; }
+
+  .wrap{
+    max-width:var(--container);
+    margin:0 auto;
+    padding-left:var(--pad);
+    padding-right:var(--pad);
+    position:relative;
+  }
+
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--copper-bright);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  /* ===== Mono label / eyebrow ===== */
+  .eyebrow{
+    font-family:var(--f-mono);
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow .dot{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--copper);
+    box-shadow:0 0 0 3px rgba(193,127,69,0.18);
+  }
+
+  /* ===== Nav ===== */
+  header.site-nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,247,243,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:16px; padding-bottom:16px;
+  }
+  .nav-mark{
+    font-family:var(--f-mono);
+    font-size:13px;
+    letter-spacing:0.06em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .nav-mark .chip{
+    width:9px;height:9px;
+    background:var(--copper);
+    display:inline-block;
+    transform:rotate(45deg);
+  }
+  nav.nav-links{ display:flex; gap:28px; }
+  nav.nav-links a{
+    font-family:var(--f-mono);
+    font-size:12.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--slate);
+    padding-bottom:3px;
+    border-bottom:1px solid transparent;
+    transition:color .2s ease, border-color .2s ease;
+  }
+  nav.nav-links a:hover{ color:var(--ink); border-color:var(--copper); }
+  .nav-cta{
+    font-family:var(--f-mono);
+    font-size:12px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    text-decoration:none;
+    color:var(--paper);
+    background:var(--ink);
+    padding:9px 16px;
+    border-radius:2px;
+    white-space:nowrap;
+    transition:background .2s ease;
+  }
+  .nav-cta:hover{ background:var(--copper); }
+  .nav-toggle{ display:none; }
+
+  /* ===== Circuit trace (signature element) ===== */
+  .trace-rail{
+    position:absolute;
+    left:calc(var(--pad) - 1px);
+    top:0;
+    bottom:0;
+    width:1px;
+    background:var(--line);
+    z-index:0;
+  }
+  .trace-rail.dark{ background:var(--line-dark); }
+  .node{
+    position:absolute;
+    left:calc(var(--pad) - 5px);
+    width:9px; height:9px;
+    background:var(--paper);
+    border:1.5px solid var(--copper);
+    transform:rotate(45deg);
+    z-index:1;
+  }
+  .node.dark{ background:var(--navy); border-color:var(--copper-bright); }
+  .node-label{
+    position:absolute;
+    left:calc(var(--pad) + 18px);
+    font-family:var(--f-mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    color:var(--slate-soft);
+    text-transform:uppercase;
+    transform:translateY(-40%);
+  }
+  .node-label.dark{ color:rgba(247,247,243,0.45); }
+
+  @media (max-width: 760px){
+    .trace-rail, .node, .node-label{ display:none; }
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    background:var(--navy);
+    color:var(--paper);
+    position:relative;
+    overflow:hidden;
+    padding-top:96px;
+    padding-bottom:96px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(247,247,243,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(247,247,243,0.05) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse 80% 60% at 60% 30%, black 20%, transparent 75%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    position:relative;
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero-eyebrow{ color:var(--copper-bright); margin-bottom:22px; }
+  .hero h1{
+    font-family:var(--f-display);
+    font-weight:700;
+    font-size:clamp(42px, 6vw, 76px);
+    line-height:1.03;
+    letter-spacing:-0.01em;
+    margin:0 0 20px;
+  }
+  .hero h1 span{ color:var(--copper-bright); }
+  .hero .role{
+    font-family:var(--f-mono);
+    font-size:15px;
+    letter-spacing:0.04em;
+    color:rgba(247,247,243,0.7);
+    margin:0 0 28px;
+  }
+  .hero p.lede{
+    font-size:17.5px;
+    color:rgba(247,247,243,0.82);
+    max-width:46ch;
+    margin:0 0 36px;
+  }
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--f-mono);
+    font-size:12.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    text-decoration:none;
+    padding:14px 24px;
+    border-radius:2px;
+    transition:all .2s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .btn-primary{
+    background:var(--copper);
+    color:var(--navy);
+    border:1px solid var(--copper);
+  }
+  .btn-primary:hover{ background:var(--copper-bright); border-color:var(--copper-bright); transform:translateY(-1px); }
+  .btn-ghost{
+    background:transparent;
+    color:var(--paper);
+    border:1px solid rgba(247,247,243,0.3);
+  }
+  .btn-ghost:hover{ border-color:var(--copper-bright); color:var(--copper-bright); }
+
+  .hero-photo-wrap{
+    position:relative;
+    justify-self:center;
+    width:min(320px, 78vw);
+  }
+  .photo-frame{
+    position:relative;
+    aspect-ratio:1/1;
+    border-radius:50%;
+    padding:8px;
+    background:conic-gradient(from 180deg, var(--copper) 0deg, transparent 90deg, transparent 270deg, var(--copper) 360deg);
+  }
+  .photo-frame img{
+    width:100%; height:100%;
+    object-fit:cover;
+    border-radius:50%;
+    border:4px solid var(--navy);
+    background:var(--navy-soft);
+  }
+  .photo-tag{
+    position:absolute;
+    bottom:-4px; right:6%;
+    background:var(--navy);
+    border:1px solid var(--copper);
+    color:var(--paper);
+    font-family:var(--f-mono);
+    font-size:11.5px;
+    letter-spacing:0.06em;
+    padding:8px 12px;
+    display:flex; align-items:center; gap:8px;
+    white-space:nowrap;
+  }
+  .photo-tag .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:#3FD68A;
+    box-shadow:0 0 0 3px rgba(63,214,138,0.2);
+  }
+
+  /* ===== Section basics ===== */
+  section{ padding-top:88px; padding-bottom:88px; position:relative; }
+  .section-head{ margin-bottom:48px; max-width:60ch; }
+  .section-head .eyebrow{ color:var(--copper); margin-bottom:14px; }
+  .section-head h2{
+    font-family:var(--f-display);
+    font-weight:600;
+    font-size:clamp(28px, 3.4vw, 40px);
+    letter-spacing:-0.01em;
+    margin:0 0 14px;
+  }
+  .section-head p{ color:var(--slate); font-size:16px; margin:0; }
+
+  /* ===== About ===== */
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:56px;
+    align-items:start;
+  }
+  .about-quote{
+    font-family:var(--f-display);
+    font-size:clamp(21px, 2.4vw, 27px);
+    line-height:1.4;
+    color:var(--ink);
+    margin:0;
+    padding-left:22px;
+    border-left:2px solid var(--copper);
+  }
+  .about-copy p{ color:var(--slate); font-size:16px; margin:0 0 18px; }
+  .about-facts{
+    margin-top:28px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px 28px;
+  }
+  .fact{
+    font-family:var(--f-mono);
+    font-size:13px;
+  }
+  .fact-label{ color:var(--slate-soft); letter-spacing:0.06em; text-transform:uppercase; font-size:11px; margin-bottom:4px; }
+  .fact-value{ color:var(--ink); font-size:14px; }
+
+  /* ===== Education timeline ===== */
+  .timeline{ position:relative; }
+  .tl-item{
+    display:grid;
+    grid-template-columns:96px 1fr;
+    gap:28px;
+    padding-bottom:44px;
+    position:relative;
+  }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:47px; top:6px; bottom:0;
+    width:1px;
+    background:var(--line);
+  }
+  .tl-item:last-child::before{ display:none; }
+  .tl-index{
+    font-family:var(--f-mono);
+    font-size:13px;
+    color:var(--slate-soft);
+    padding-top:2px;
+  }
+  .tl-node{
+    display:flex; align-items:flex-start; justify-content:center;
+    position:relative;
+  }
+  .tl-node span{
+    width:11px; height:11px;
+    border-radius:50%;
+    background:var(--paper);
+    border:2px solid var(--copper);
+    margin-top:4px;
+  }
+  .tl-item.active .tl-node span{ background:var(--copper); }
+  .tl-body h3{
+    font-family:var(--f-display);
+    font-size:20px;
+    font-weight:600;
+    margin:0 0 6px;
+  }
+  .tl-body .tl-meta{
+    font-family:var(--f-mono);
+    font-size:12.5px;
+    color:var(--teal);
+    letter-spacing:0.04em;
+    margin-bottom:8px;
+  }
+  .tl-body p{ color:var(--slate); margin:0; font-size:15px; }
+  .tl-grid{ display:grid; grid-template-columns:88px 1fr; }
+
+  /* ===== Skills ===== */
+  .skills-section{ background:var(--navy); color:var(--paper); }
+  .skills-section .section-head p{ color:rgba(247,247,243,0.65); }
+  .skills-section .section-head .eyebrow{ color:var(--copper-bright); }
+  .skill-cols{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+  }
+  .skill-col h3{
+    font-family:var(--f-mono);
+    font-size:12.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--copper-bright);
+    margin:0 0 20px;
+    padding-bottom:12px;
+    border-bottom:1px solid var(--line-dark);
+  }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:10px; }
+  .chip{
+    font-family:var(--f-mono);
+    font-size:13px;
+    padding:9px 14px;
+    border:1px solid rgba(247,247,243,0.18);
+    border-radius:2px;
+    color:rgba(247,247,243,0.88);
+    transition:border-color .2s ease, background .2s ease, color .2s ease;
+  }
+  .chip:hover{ border-color:var(--copper-bright); background:rgba(193,127,69,0.1); color:var(--paper); }
+
+  /* ===== Foundations / experience ===== */
+  .found-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .found-card{
+    background:var(--paper);
+    padding:32px 28px;
+  }
+  .found-card .num{
+    font-family:var(--f-mono);
+    font-size:12px;
+    color:var(--copper);
+    letter-spacing:0.08em;
+    margin-bottom:16px;
+    display:block;
+  }
+  .found-card h3{
+    font-family:var(--f-display);
+    font-size:19px;
+    font-weight:600;
+    margin:0 0 10px;
+  }
+  .found-card p{ color:var(--slate); font-size:14.5px; margin:0; }
+
+  /* ===== Contact ===== */
+  .contact-section{
+    background:var(--navy);
+    color:var(--paper);
+  }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:48px;
+    align-items:end;
+  }
+  .contact-title{
+    font-family:var(--f-display);
+    font-weight:700;
+    font-size:clamp(32px, 4.6vw, 54px);
+    line-height:1.08;
+    margin:0 0 20px;
+    letter-spacing:-0.01em;
+  }
+  .contact-title .accent{ color:var(--copper-bright); }
+  .contact-sub{ color:rgba(247,247,243,0.68); font-size:16px; max-width:44ch; margin:0 0 32px; }
+  .contact-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px; }
+  .contact-list a, .contact-list span{
+    font-family:var(--f-mono);
+    font-size:14.5px;
+    text-decoration:none;
+    color:var(--paper);
+    display:flex;
+    gap:12px;
+    align-items:baseline;
+  }
+  .contact-list .lbl{ color:var(--slate-soft); min-width:76px; letter-spacing:0.06em; text-transform:uppercase; font-size:11px; }
+  .contact-list a{ border-bottom:1px solid transparent; transition:color .2s ease, border-color .2s ease; }
+  .contact-list a:hover{ color:var(--copper-bright); border-color:var(--copper-bright); }
+  .contact-card{
+    border:1px solid var(--line-dark);
+    padding:32px;
+    background:rgba(247,247,243,0.03);
+  }
+  .contact-card p{ color:rgba(247,247,243,0.75); font-size:14.5px; margin:0 0 22px; }
+
+  footer{
+    background:var(--navy);
+    border-top:1px solid var(--line-dark);
+    padding:26px var(--pad);
+  }
+  .footer-inner{
+    max-width:var(--container);
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .footer-inner span{
+    font-family:var(--f-mono);
+    font-size:11.5px;
+    color:rgba(247,247,243,0.4);
+    letter-spacing:0.04em;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 900px){
+    .hero-grid{ grid-template-columns:1fr; text-align:left; }
+    .hero-photo-wrap{ justify-self:start; margin-top:12px; width:220px; }
+    .about-grid{ grid-template-columns:1fr; }
+    .skill-cols{ grid-template-columns:1fr; gap:32px; }
+    .found-grid{ grid-template-columns:1fr; }
+    .contact-grid{ grid-template-columns:1fr; }
+  }
+  @media (max-width: 640px){
+    nav.nav-links{ display:none; }
+    .nav-cta{ font-size:11px; padding:8px 12px; }
+    .tl-item{ grid-template-columns:1fr; gap:8px; }
+    .tl-item::before{ display:none; }
+    .tl-index{ display:none; }
+    .about-facts{ grid-template-columns:1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <div class="nav-mark"><span class="chip"></span> MANISHA&nbsp;GWACHHA</div>
+    <nav class="nav-links">
+      <a href="#about">Profile</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#foundations">Foundations</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Contact</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow hero-eyebrow"><span class="dot"></span> BSc COMPUTING SYSTEMS ENGINEERING</div>
+        <h1>Manisha<br>Gwach<span>ha</span>.</h1>
+        <p class="role">Student · Bhaktapur, Nepal</p>
+        <p class="lede">Learning to design and build the systems behind everyday software — one course, one project, and one workshop at a time.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Get in touch</a>
+          <a class="btn btn-ghost" href="#education">View background</a>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <div class="photo-frame">
+          <img src="assets/manisha.jpg" alt="Portrait of Manisha Gwachha">
+        </div>
+        <div class="photo-tag"><span class="dot"></span> Open to opportunities</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="position:relative;">
+<div class="trace-rail"></div>
+
+<section id="about">
+  <div class="node" style="top:8px;"></div>
+  <div class="node-label" style="top:8px;">01 — Profile</div>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Profile</div>
+      <h2>A steady foundation, built on purpose.</h2>
+    </div>
+    <div class="about-grid">
+      <blockquote class="about-quote">"Eager to learn, contribute honestly, and grow into the kind of engineer who's trusted with real problems."</blockquote>
+      <div class="about-copy">
+        <p>I'm a Computing Systems Engineering student currently completing my Bachelor's degree at ISMT, based in Bhaktapur, Nepal. My academic path has taken me from strong foundational results at the SEE level through to +2 studies focused on the sciences — and now into the systems and software side of engineering.</p>
+        <p>I haven't stepped into a professional role yet, and I say that plainly rather than dress it up. What I bring instead is consistency: solid grades, active participation in coursework and group projects, and a genuine willingness to learn whatever a team needs next.</p>
+        <div class="about-facts">
+          <div class="fact"><div class="fact-label">Based in</div><div class="fact-value">Bhaktapur, Nepal</div></div>
+          <div class="fact"><div class="fact-label">Studying</div><div class="fact-value">Computing Systems Eng.</div></div>
+          <div class="fact"><div class="fact-label">Institution</div><div class="fact-value">ISMT</div></div>
+          <div class="fact"><div class="fact-label">Status</div><div class="fact-value">In progress</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="node" style="top:8px;"></div>
+  <div class="node-label" style="top:8px;">02 — Education</div>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Education</div>
+      <h2>The path so far.</h2>
+      <p>Three stages, each building the groundwork for the next.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-grid" style="display:contents;">
+          <div class="tl-index">01</div>
+          <div class="tl-node"><span></span></div>
+          <div class="tl-body">
+            <h3>Secondary Education Examination (SEE)</h3>
+            <div class="tl-meta">Shining Student's Academy · GPA 3.30</div>
+            <p>Completed foundational schooling with strong, consistent academic results.</p>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-grid" style="display:contents;">
+          <div class="tl-index">02</div>
+          <div class="tl-node"><span></span></div>
+          <div class="tl-body">
+            <h3>+2 Level</h3>
+            <div class="tl-meta">Khwopa Higher Secondary School · GPA 3.21</div>
+            <p>Higher secondary studies that shaped an early interest in computing and systems thinking.</p>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item active">
+        <div class="tl-grid" style="display:contents;">
+          <div class="tl-index">03</div>
+          <div class="tl-node"><span></span></div>
+          <div class="tl-body">
+            <h3>Bachelor's Degree, Computing Systems Engineering</h3>
+            <div class="tl-meta">ISMT · In Progress</div>
+            <p>Currently pursuing my Bachelor's, deepening my understanding of computing systems and software fundamentals.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section id="skills" class="skills-section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span class="dot"></span> Skills</div>
+      <h2>What I bring to a team.</h2>
+      <p>A mix of practical tools and the working habits that make them useful.</p>
+    </div>
+    <div class="skill-cols">
+      <div class="skill-col">
+        <h3>Technical</h3>
+        <div class="chip-row">
+          <span class="chip">Basic Computer Knowledge</span>
+          <span class="chip">Microsoft Word</span>
+          <span class="chip">Microsoft Excel</span>
+          <span class="chip">Microsoft PowerPoint</span>
+        </div>
+      </div>
+      <div class="skill-col">
+        <h3>Professional</h3>
+        <div class="chip-row">
+          <span class="chip">Communication</span>
+          <span class="chip">Teamwork</span>
+          <span class="chip">Time Management</span>
+          <span class="chip">Quick Learner</span>
+          <span class="chip">Willingness to Learn</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="foundations">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Foundations</div>
+      <h2>Where I've applied myself so far.</h2>
+      <p>Not a job history yet — the early reps that are shaping how I'll work.</p>
+    </div>
+    <div class="found-grid">
+      <div class="found-card">
+        <span class="num">◆ 01</span>
+        <h3>Presentations &amp; Group Projects</h3>
+        <p>Took part in college presentations and collaborative coursework, building confidence in speaking up and working alongside others.</p>
+      </div>
+      <div class="found-card">
+        <span class="num">◆ 02</span>
+        <h3>Workshops &amp; Seminars</h3>
+        <p>Attended workshops and seminars related to computing to stay curious and keep learning outside the classroom.</p>
+      </div>
+      <div class="found-card">
+        <span class="num">◆ 03</span>
+        <h3>Right Now</h3>
+        <p>Focused on my academic studies while actively looking for an internship or entry-level opportunity to put these skills to work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <div class="eyebrow" style="color:var(--copper-bright); margin-bottom:18px;"><span class="dot"></span> Contact</div>
+        <h2 class="contact-title">Let's build the<br>next <span class="accent">stage</span> together.</h2>
+        <p class="contact-sub">I'm actively looking for an internship or entry-level opportunity where I can learn from a real team and contribute wherever I'm needed.</p>
+        <a class="btn btn-primary" href="mailto:manishagwachha123@gmail.com">Email me</a>
+      </div>
+      <div class="contact-card">
+        <p>Reach me directly through any of the channels below.</p>
+        <ul class="contact-list">
+          <li><span class="lbl">Phone</span> <a href="tel:+9779841235909">+977 984&#8209;123&#8209;5909</a></li>
+          <li><span class="lbl">Email</span> <a href="mailto:manishagwachha123@gmail.com">manishagwachha123@gmail.com</a></li>
+          <li><span class="lbl">Location</span> <span>Bhaktapur, Nepal</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <span>© 2026 MANISHA GWACHHA</span>
+    <span>DESIGNED WITH INTENTION</span>
+  </div>
+</footer>
+
+<script>
+  // Position circuit-rail nodes to align with their sections
+  function positionNodes(){
+    var rail = document.querySelector('.trace-rail');
+    if(!rail) return;
+    var container = rail.parentElement;
+    var containerTop = container.getBoundingClientRect().top + window.scrollY;
+    var sections = [
+      { id:'about', label:'01 — Profile' },
+      { id:'education', label:'02 — Education' }
+    ];
+    sections.forEach(function(s){
+      var el = document.getElementById(s.id);
+      if(!el) return;
+      var top = el.getBoundingClientRect().top + window.scrollY - containerTop + 8;
+      var node = document.querySelectorAll('.node')[sections.indexOf(s)];
+      var label = document.querySelectorAll('.node-label')[sections.indexOf(s)];
+      if(node) node.style.top = top + 'px';
+      if(label) label.style.top = top + 'px';
+    });
+  }
+  window.addEventListener('load', positionNodes);
+  window.addEventListener('resize', positionNodes);
+
+  // Reveal-on-scroll for cards and timeline items
+  var revealTargets = document.querySelectorAll('.tl-item, .found-card, .chip, .about-quote');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.style.opacity = 1;
+          entry.target.style.transform = 'translateY(0)';
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealTargets.forEach(function(el){
+      el.style.opacity = 0;
+      el.style.transform = 'translateY(14px)';
+      el.style.transition = 'opacity .5s ease, transform .5s ease';
+      io.observe(el);
+    });
+  }
+
+  // Active nav link highlight
+  var navLinks = document.querySelectorAll('.nav-links a');
+  var navSections = ['about','education','skills','foundations'];
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 120;
+    var current = navSections[0];
+    navSections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.offsetTop <= pos) current = id;
+    });
+    navLinks.forEach(function(a){
+      a.style.color = a.getAttribute('href') === '#'+current ? 'var(--ink)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
